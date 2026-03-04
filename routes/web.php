@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategoryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -31,3 +32,14 @@ Route::get('/master-items/delete/{id}', [App\Http\Controllers\MasterItemsControl
 
 
 Route::get('/master-items/update-random-data', [App\Http\Controllers\MasterItemsController::class, 'updateRandomData']);
+
+// Route untuk halaman daftar kategori (Index)
+Route::get('/categories', [App\Http\Controllers\CategoryController::class, 'index']);
+
+// Route untuk halaman detail kategori (Single View)
+Route::get('/categories/{id}', [App\Http\Controllers\CategoryController::class, 'singleView']);
+Route::get('/categories/export-pdf', [App\Http\Controllers\CategoryController::class, 'exportPdf']);
+// BENAR: Taruh yang spesifik di atas
+Route::get('/categories/export-pdf', [CategoryController::class, 'exportPdf']);
+Route::get('/categories/{id}', [CategoryController::class, 'singleView']);
+Route::get('/categories/export-pdf', [\App\Http\Controllers\CategoryController::class, 'exportPdf']);
